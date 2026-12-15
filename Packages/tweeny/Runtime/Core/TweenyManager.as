@@ -120,6 +120,19 @@ namespace Tweeny
             return normalTweens;
         }
 
+        /// <summary>The list at one index, read only, for the queries that only look.</summary>
+        /// <param name="index">The index, from zero to BUCKET_COUNT minus one.</param>
+        /// <returns>Returns the list. Never null.</returns>
+        private const array<ITween@>@ BucketAt(int index) const
+        {
+            switch (index) {
+            case 1: return lateTweens;
+            case 2: return fixedTweens;
+            case 3: return manualTweens;
+            }
+            return normalTweens;
+        }
+
         /// <summary>
         /// Advances every tween bound to one update phase.
         ///
@@ -299,7 +312,7 @@ namespace Tweeny
         {
             int total = 0;
             for (int b = 0; b < BUCKET_COUNT; b++) {
-                array<ITween@>@ bucket = BucketAt(b);
+                const array<ITween@>@ bucket = BucketAt(b);
                 for (uint i = 0; i < bucket.length(); i++) {
                     if (bucket[i] !is null && bucket[i].IsActive()) {
                         total++;
@@ -315,7 +328,7 @@ namespace Tweeny
         {
             int total = 0;
             for (int b = 0; b < BUCKET_COUNT; b++) {
-                array<ITween@>@ bucket = BucketAt(b);
+                const array<ITween@>@ bucket = BucketAt(b);
                 for (uint i = 0; i < bucket.length(); i++) {
                     if (bucket[i] !is null && bucket[i].IsActive() && bucket[i].IsPlaying()) {
                         total++;
